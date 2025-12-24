@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FufelDev</title>
+  <meta name="description" content="FufelDev: Telegram-боты, сайты, API. Python/JS, AI, UI/UX." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <!-- OpenGraph sharing -->
+  <meta property="og:title" content="FufelDev Portfolio" />
+  <meta property="og:description" content="Telegram, web, AI. Python/JS, API, UI/UX." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://example.com" />
+  <meta property="og:image" content="https://example.com/og-image.png" />
+
+  <!-- Favicons -->
+  <link rel="icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="bg-orbs" aria-hidden="true"></div>
+  <canvas id="canvas" aria-hidden="true"></canvas>
+
+  <nav class="topnav" aria-label="Top navigation">
+    <div class="topnav__inner">
+      <a class="topnav__brand" href="#top" aria-label="FufelDev">FufelDev</a>
+
+      <div class="topnav__links" role="navigation" aria-label="Sections">
+        <a class="topnav__link" href="#about" data-i18n="nav_about">Обо мне</a>
+        <a class="topnav__link" href="#skills" data-i18n="nav_skills">Навыки</a>
+        <a class="topnav__link" href="#projects" data-i18n="nav_projects">Проекты</a>
+        <a class="topnav__link" href="#resume" data-i18n="nav_resume">Резюме</a>
+        <a class="topnav__link" href="#contact" data-i18n="nav_contact">Контакты</a>
+      </div>
+
+      <div class="topnav__actions">
+        <a class="btn btn--nav" href="#contact" aria-label="Contact scroll" data-i18n-aria="quick_contact_aria">
+          <span class="btn__icon" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span>
+          <span class="btn__text" data-i18n="quick_contact">Связь</span>
+        </a>
+
+        <a class="btn btn--nav" href="#resume" aria-label="Resume open" data-i18n-aria="resume_aria">
+          <span class="btn__icon" aria-hidden="true"><i class="fa-solid fa-file-arrow-down"></i></span>
+          <span class="btn__text" data-i18n="resume">Резюме</span>
+        </a>
+
+        <button class="toggle" id="langToggle" type="button" aria-pressed="false" aria-label="Language toggle">
+          <span class="toggle__dot" aria-hidden="true"></span>
+          <span class="toggle__text" id="langToggleText">RU</span>
+        </button>
+
+        <button class="toggle" id="motionToggle" type="button" aria-pressed="false" aria-label="Motion toggle">
+          <span class="toggle__dot" aria-hidden="true"></span>
+          <span class="toggle__text" data-i18n="motion">Motion</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="site" id="main">
+    <header class="hero">
+      <div class="hero__inner reveal js-parallax" data-parallax="0.2">
+        <div class="hero__glow" aria-hidden="true"></div>
+
+        <h1 class="hero__title">FufelDev</h1>
+        <p class="hero__subtitle" data-i18n="hero_subtitle">Software developer</p>
+        <p class="hero__desc" data-i18n="hero_desc">Telegram-боты, web. Python/JS, API, UI/UX.</p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#projects" aria-label="Projects">
+            <span class="btn__icon" aria-hidden="true"><i class="fa-solid fa-rocket"></i></span>
+            <span class="btn__text" data-i18n="cta_projects">Проекты</span>
+          </a>
+
+          <a class="btn" href="#skills" aria-label="Skills">
+            <span class="btn__icon" aria-hidden="true"><i class="fa-solid fa-code"></i></span>
+            <span class="btn__text" data-i18n="cta_skills">Навыки</span>
+          </a>
+
+          <a class="btn" href="#resume" aria-label="Resume">
+            <span class="btn__icon" aria-hidden="true"><i class="fa-solid fa-file-arrow-down"></i></span>
+            <span class="btn__text" data-i18n="cta_resume">Резюме</span>
+          </a>
+
+          <button class="btn" id="openConsole" type="button" aria-label="Open console">
+            <span class="btn__icon" aria-hidden="true"><i class="fa-solid fa-terminal"></i></span>
+            <span class="btn__text" data-i18n="cta_console">Консоль</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section id="about" class="section">
+      <div class="section__head">
+        <h2 class="section__title" data-i18n="about_title">Обо мне</h2>
+      </div>
+
+      <div class="grid grid--3 reveal">
+        <article class="card js-tilt" data-tilt="1">
+          <div class="card__top">
+            <div class="card__emoji" aria-hidden="true">⚡</div>
+            <h3 class="card__title" data-i18n="about_card1_title">Фокус</h3>
+          </div>
+          <p class="card__text" data-i18n="about_card1_text">
+            Telegram-боты, автоматизация, интеграции с API и web-интерфейсы. Делаю быстро, аккуратно и с упором на стабильность.
+          </p>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">API</span>
+          </div>
+        </article>
+
+        <article class="card js-tilt" data-tilt="1">
+          <div class="card__top">
+            <div class="card__emoji" aria-hidden="true">🧠</div>
+            <h3 class="card__title" data-i18n="about_card2_title">Подход</h3>
+          </div>
+          <p class="card__text" data-i18n="about_card2_text">
+            От идеи до результата: логика, антифлуд/антидетект, хранение данных, админка, WebApp, деплой и поддержка.
+          </p>
+          <div class="chips">
+            <span class="chip">aiogram</span><span class="chip">telethon</span><span class="chip">SQLite</span>
+          </div>
+        </article>
+
+        <article class="card js-tilt" data-tilt="1">
+          <div class="card__top">
+            <div class="card__emoji" aria-hidden="true">🎯</div>
+            <h3 class="card__title" data-i18n="about_card3_title">Цель</h3>
+          </div>
+          <p class="card__text" data-i18n="about_card3_text">
+            Собираю портфолио и ищу проекты, где важны автоматизация, скорость разработки и качество UX.
+          </p>
+          <div class="chips">
+            <span class="chip">Fullstack</span><span class="chip">UI/UX</span><span class="chip">Automation</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="numbers" class="section">
+      <div class="section__head">
+        <h2 class="section__title" data-i18n="numbers_title">Цифры</h2>
+        <div class="section__hint" data-i18n="numbers_hint">Быстро про масштаб</div>
+      </div>
+
+      <div class="numbers grid grid--5 reveal">
+        <div class="num">
+          <div class="num__value">12</div>
+          <div class="num__label" data-i18n="numbers_projects">Проектов</div>
+        </div>
+        <div class="num">
+          <div class="num__value">20</div>
+          <div class="num__label" data-i18n="numbers_bots">Ботов</div>
+        </div>
+        <div class="num">
+          <div class="num__value">10</div>
+          <div class="num__label" data-i18n="numbers_integrations">Интеграций</div>
+        </div>
+        <div class="num">
+          <div class="num__value">8</div>
+          <div class="num__label" data-i18n="numbers_deploys">Деплоев</div>
+        </div>
+        <div class="num">
+          <div class="num__value">3</div>
+          <div class="num__label" data-i18n="numbers_years">Лет опыта</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="section__head">
+        <h2 class="section__title" data-i18n="skills_title">Навыки</h2>
+      </div>
+
+      <div class="grid grid--3 reveal">
+        <article class="card js-tilt" data-tilt="1">
+          <div class="card__top">
+            <div class="card__emoji" aria-hidden="true">🤖</div>
+            <h3 class="card__title">Telegram + Python</h3>
+          </div>
+          <p class="card__text" data-i18n="skills_1">Telegram-боты: aiogram/telethon, JSON/SQLite, прокси, антифлуд/антидетект, админки.</p>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">aiogram</span><span class="chip">telethon</span><span class="chip">JSON</span>
+          </div>
+        </article>
+
+        <article class="card js-tilt" data-tilt="1">
+          <div class="card__top">
+            <div class="card__emoji" aria-hidden="true">🪄</div>
+            <h3 class="card__title">AI</h3>
+          </div>
+          <p class="card__text" data-i18n="skills_2">Создаю дизайн, сайты, программы, ботов и скрипты через ИИ: быстро собираю прототип, довожу до рабочего результата и интегрирую с API.</p>
+          <div class="chips">
+            <span class="chip">AI</span><span class="chip">Design</span><span class="chip">Web</span><span class="chip">Bots</span>
+          </div>
+        </article>
+
+        <article class="card js-tilt" data-tilt="1">
+          <div class="card__top">
+            <div class="card__emoji" aria-hidden="true">🎨</div>
+            <h3 class="card__title">UX/UI</h3>
+          </div>
+          <p class="card__text" data-i18n="skills_3">Проектирование интерфейсов: удобство, визуальная чистота, понятный пользовательский опыт.</p>
+          <div class="chips">
+            <span class="chip">UX</span><span class="chip">UI</span><span class="chip">Prototyping</span>
+          </div>
+        </article>
+
+        <article class="card js-tilt" data-tilt="1">
+          <div class="card__top">
+            <div class="card__emoji" aria-hidden="true">🌐</div>
+            <h3 class="card__title">Web</h3>
+          </div>
+          <p class="card__text" data-i18n="skills_4">Современные сайты: интерактив, адаптивность, JS-функционал и аккуратная анимация.</p>
+          <div class="chips">
+            <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Animations</span>
+          </div>
+        </article>
+
+        <article class="card js-tilt" data-tilt="1">
+          <div class="card__top">
+            <div class="card__emoji" aria-hidden="true">🧩</div>
+            <h3 class="card__title">Frontend + Backend</h3>
+          </div>
+          <p class="card__text" data-i18n="skills_5">Полный цикл: интерфейс → сервер. React/Node.js для комплексных решений.</p>
+          <div class="chips">
+            <span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Fullstack</span>
+          </div>
+        </article>
+
+        <article class="card js-tilt" data-tilt="1">
+          <div class="card__top">
+            <div class="card__emoji" aria-hidden="true">🔌</div>
+            <h3 class="card__title" data-i18n="skills_6_title">Скрипты + API</h3>
+          </div>
+          <p class="card__text" data-i18n="skills_6">Скрипты и интеграции: Telegram, платёжки, сервисы, API моделей ИИ.</p>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">API</span><span class="chip">Automation</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="section__head">
+        <h2 class="section__title" data-i18n="projects_title">Проекты</h2>
+        <div class="section__hint" data-i18n="projects_hint">Клик по карточке — подробности + медиа</div>
+      </div>
+
+      <div class="filters reveal" role="tablist" aria-label="Project filters">
+        <button class="filter is-active" type="button" data-filter="all" role="tab" aria-selected="true" data-i18n="filter_all">Все</button>
+        <button class="filter" type="button" data-filter="telegram" role="tab" aria-selected="false">Telegram</button>
+        <button class="filter" type="button" data-filter="web" role="tab" aria-selected="false">Web</button>
+        <button class="filter" type="button" data-filter="automation" role="tab" aria-selected="false" data-i18n="filter_automation">Automation</button>
+        <button class="filter" type="button" data-filter="ai" role="tab" aria-selected="false">AI</button>
+      </div>
+
+      <div class="grid grid--3 projects-grid reveal" id="projectsGrid">
+        <!-- Project 1 -->
+        <a class="card card--link js-case js-tilt"
+           data-tilt="1"
+           href="https://t.me/FD_communit"
+           target="_blank"
+           rel="noopener"
+           aria-label="Telegram project"
+           data-title="Telegram"
+           data-title-en="Telegram Mailer"
+           data-role="Dev"
+           data-role-en="Developer"
+           data-stack="Python, telethon, JSON, Proxy"
+           data-problem="Нужно было сделать гибкую рассылку по чатам Telegram с защитой от банов."
+           data-problem-en="Need a configurable Telegram chat mailer with anti-detect logic."
+           data-solution="Сделал профили, прокси, троттлинг, устойчивую очередь и логи."
+           data-solution-en="Implemented profiles, proxies, throttling, resilient queue and logs."
+           data-result="Стабильная отправка, меньше банов, быстрее итерации."
+           data-result-en="Stable deliveries, fewer bans, faster iterations."
+           data-tags="telegram,automation"
+           data-media='[{"type":"image","src":"assets/projects/mailer-1.png","alt":"UI screenshot"},{"type":"gif","src":"assets/projects/mailer-demo.gif","alt":"Demo GIF"},{"type":"video","src":"assets/projects/mailer-demo.mp4","poster":"assets/projects/mailer-poster.jpg","alt":"Short demo video"}]'>
+          <div class="card__top">
+            <div class="card__emoji" aria-hidden="true">📨</div>
+            <h3 class="card__title">Telegram</h3>
+          </div>
+          <p class="card__text" data-i18n="p1_desc">Скрипт рассылки по чатам Telegram с гибкой настройкой, антидетект-логикой и поддержкой прокси.</p>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">telethon</span><span class="chip">Proxy</span>
+          </div>
+          <div class="card__more" aria-hidden="true" data-i18n="open_case">Открыть кейс →</div>
+        </a>
+
+        <!-- Project 2 -->
+        <a class="card card--link js-case js-tilt"
+           data-tilt="1"
+           href="https://t.me/FD_communit"
+           target="_blank"
+           rel="noopener"
+           aria-label="Web project"
+           data-title="Лендинг портфолио"
+           data-title-en="Portfolio Landing"
+           data-role="Frontend"
+           data-role-en="Frontend"
+           data-stack="HTML, CSS, JS"
+           data-problem="Нужен премиум one-page с модалками и быстрым UX."
+           data-problem-en="Need a premium one-page site with modals and fast UX."
+           data-solution="Добавлены фильтры, reduced motion, SEO/OG."
+           data-solution-en="Added modals, filters, reduced motion and SEO/OG."
+           data-result="Удобнее делиться и показывать проекты."
+           data-result-en="Easier to share the link and showcase projects."
+           data-tags="web"
+           data-media='[{"type":"image","src":"assets/projects/site-1.png","alt":"Landing"},{"type":"image","src":"assets/projects/site-2.png","alt":"Projects section"}]'>
+          <div class="card__top">
+            <div class="card__emoji" aria-hidden="true">🧊</div>
+            <h3 class="card__title" data-i18n="p2_title">Лендинг портфолио</h3>
+          </div>
+          <p class="card__text" data-i18n="p2_desc">Одностраничный сайт с анимациями, модалками и “dev-вау” фишками.</p>
+          <div class="chips">
+            <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+          </div>
+          <div class="card__more" aria-hidden="true" data-i18n="open_case">Открыть кейс →</div>
+        </a>
+
+        <!-- Project 3 -->
+        <a class="card card--link js-case js-tilt"
+           data-tilt="1"
+           href="https://t.me/FD_communit"
+           target="_blank"
+           rel="noopener"
+           aria-label="Bot project"
+           data-title="Winlocker bot"
+           data-title-en="Winlocker bot"
+           data-role="Dev"
+           data-role-en="Developer"
+           data-stack="Python, telegram.ext, sqlite3"
+           data-problem="Нужна демка хранения и уникальных паролей."
+           data-problem-en="Need a demo of storage logic and per-device unique passwords."
+           data-solution="Сбор инфо, хранение/выдача пароля, state."
+           data-solution-en="Implemented basic info capture, password storage/issuance, state handling."
+           data-result="Рабочая демка + логирование."
+           data-result-en="Working demo with SQLite and logging."
+           data-tags="telegram,automation"
+           data-media='[{"type":"image","src":"assets/projects/winlocker-1.png","alt":"Bot screenshot"}]'>
+          <div class="card__top">
+            <div class="card__emoji" aria-hidden="true">🔒</div>
+            <h3 class="card__title">Winlocker bot</h3>
+          </div>
+          <p class="card__text" data-i18n="p3_desc">Сбор IP и базовой информации, а также установка индивидуального пароля для каждого устройства.</p>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">sqlite3</span><span class="chip">telegram.ext</span>
+          </div>
+          <div class="card__more" aria-hidden="true" data-i18n="open_case">Открыть кейс →</div>
+        </a>
+      </div>
+    </section>
+
+    <section id="resume" class="section">
+      <div class="section__head">
+        <h2 class="section__title" data-i18n="resume_title">Resume / CV</h2>
+        <div class="section__hint" data-i18n="resume_hint">PDF внутри страницы + скачать</div>
+      </div>
+
+      <div class="resume reveal">
+        <div class="resume__actions">
+          <a class="btn btn--primary" href="assets/FufelDev-CV.pdf" download>
+            <span class="btn__icon" aria-hidden="true"><i class="fa-solid fa-download"></i></span>
+            <span class="btn__text" data-i18n="resume_download">Скачать PDF</span>
+          </a>
+
+          <button class="btn" id="openResumeModal" type="button">
+            <span class="btn__icon" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+            <span class="btn__text" data-i18n="resume_open">Открыть в модалке</span>
+          </button>
+        </div>
+
+        <div class="resume__frame">
+          <iframe title="Resume PDF" src="assets/FufelDev-CV.pdf" loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section--contact">
+      <div class="section__head">
+        <h2 class="section__title" data-i18n="contact_title">Контакты</h2>
+      </div>
+
+      <div class="contact reveal">
+        <a class="contact__item" href="https://t.me/FuFelEz" target="_blank" rel="noopener" aria-label="Telegram">
+          <i class="fa-brands fa-telegram contact__fa" aria-hidden="true"></i>
+          <span class="contact__txt">Telegram</span>
+        </a>
+
+        <a class="contact__item" href="https://t.me/FD_communit" target="_blank" rel="noopener" aria-label="Community">
+          <i class="fa-solid fa-user-group contact__fa" aria-hidden="true"></i>
+          <span class="contact__txt" data-i18n="contact_community">Комьюнити</span>
+        </a>
+
+        <a class="contact__item" href="https://www.youtube.com/FuFelEzz" target="_blank" rel="noopener" aria-label="YouTube">
+          <i class="fa-brands fa-youtube contact__fa" aria-hidden="true"></i>
+          <span class="contact__txt">YouTube</span>
+        </a>
+
+        <a class="contact__item" href="mailto:yellowman52663@gmail.com" aria-label="Email">
+          <i class="fa-solid fa-envelope contact__fa" aria-hidden="true"></i>
+          <span class="contact__txt">yellowman52663@gmail.com</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <p class="footer__text">FufelDev</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Case modal (ОСТАВИЛИ, но УБРАЛИ карусель) -->
+  <div class="modal" id="caseModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close="true"></div>
+
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-label="Project case">
+      <button class="modal__close" type="button" data-close="true" aria-label="Close">×</button>
+
+      <h3 class="modal__title" id="caseTitle">Проект</h3>
+
+      <div class="modal__meta">
+        <span class="chip" id="caseRole">Роль</span>
+        <span class="chip" id="caseStack">Стек</span>
+      </div>
+
+      <!-- КАРУСЕЛЬ МЕДИА УДАЛЕНА -->
+
+      <div class="modal__grid">
+        <div class="modal__block">
+          <div class="modal__label" data-i18n="modal_problem">Задача</div>
+          <div class="modal__text" id="caseProblem"></div>
+        </div>
+
+        <div class="modal__block">
+          <div class="modal__label" data-i18n="modal_solution">Решение</div>
+          <div class="modal__text" id="caseSolution"></div>
+        </div>
+
+        <div class="modal__block">
+          <div class="modal__label" data-i18n="modal_result">Результат</div>
+          <div class="modal__text" id="caseResult"></div>
+        </div>
+      </div>
+
+      <a class="btn btn--primary modal__link" id="caseLink" href="https://t.me/FD_communit" target="_blank" rel="noopener">
+        <span class="btn__icon" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+        <span class="btn__text" data-i18n="modal_open_link">Открыть ссылку</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Resume modal -->
+  <div class="modal" id="resumeModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close="true"></div>
+
+    <div class="modal__dialog modal__dialog--wide" role="dialog" aria-modal="true" aria-label="Resume PDF">
+      <button class="modal__close" type="button" data-close="true" aria-label="Close">×</button>
+
+      <h3 class="modal__title" data-i18n="resume_title">Resume / CV</h3>
+
+      <div class="resume__frame resume__frame--modal">
+        <iframe title="Resume PDF modal" src="assets/FufelDev-CV.pdf" loading="lazy"></iframe>
+      </div>
+
+      <a class="btn btn--primary" href="assets/FufelDev-CV.pdf" download>
+        <span class="btn__icon" aria-hidden="true"><i class="fa-solid fa-download"></i></span>
+        <span class="btn__text" data-i18n="resume_download">Скачать PDF</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Console widget -->
+  <div class="console" id="console" aria-hidden="true">
+    <div class="console__backdrop" data-console-close="true"></div>
+
+    <div class="console__panel" role="dialog" aria-modal="true" aria-label="Command console">
+      <div class="console__head">
+        <div class="console__title">
+          <i class="fa-solid fa-terminal" aria-hidden="true"></i>
+          <span data-i18n="console_title">Командная строка</span>
+        </div>
+        <button class="console__close" type="button" data-console-close="true" aria-label="Close console">×</button>
+      </div>
+
+      <div class="console__body" id="consoleBody" aria-live="polite"></div>
+
+      <form class="console__form" id="consoleForm" autocomplete="off">
+        <span class="console__prompt" aria-hidden="true">$</span>
+        <input class="console__input" id="consoleInput" type="text" spellcheck="false" aria-label="Command input" placeholder="help" />
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
